@@ -1,0 +1,402 @@
+{
+  "info": {
+    "_postman_id": "922129a7-e95c-4245-8e8a-93883e49cdd9",
+    "name": "Donation Track API Testing",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54216324",
+    "_collection_link": "https://go.postman.co/collection/54216324-922129a7-e95c-4245-8e8a-93883e49cdd9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "authentication",
+      "item": [
+        {
+          "name": "Login – valid credentials",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"{{password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check authenticated session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Donor Management",
+      "item": [
+        {
+          "name": "Get All Donors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify test donor in all donors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify test donor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?q=Postman Test Donor",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Postman Test Donor"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add test donor",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorName\": \"Postman Test Donor\",\r\n  \"phone\": \"9000000000\",\r\n  \"email\": \"postman.test@example.com\",\r\n  \"address\": \"Test Address\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search donors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?q=Rahul",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Rahul"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get donor by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete test donor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "21"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify deleted test donor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "21"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify updated test donor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update test donor",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 21,\r\n  \"donorName\": \"Postman Test Donor Updated\",\r\n  \"phone\": \"9000000000\",\r\n  \"email\": \"postman.test@example.com\",\r\n  \"address\": \"Test Address Updated\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get test donor by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "21"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Beneficiary Management",
+      "item": []
+    },
+    {
+      "name": "Donation Management",
+      "item": []
+    },
+    {
+      "name": "Allocation Management",
+      "item": []
+    },
+    {
+      "name": "Dashboard & Reports",
+      "item": []
+    },
+    {
+      "name": "Audit Logs",
+      "item": []
+    }
+  ]
+}
