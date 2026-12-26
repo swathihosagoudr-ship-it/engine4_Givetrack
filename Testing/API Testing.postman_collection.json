@@ -1,0 +1,5645 @@
+{
+  "info": {
+    "_postman_id": "922129a7-e95c-4245-8e8a-93883e49cdd9",
+    "name": "Donation Track API Testing",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54216324",
+    "_collection_link": "https://go.postman.co/collection/54216324-922129a7-e95c-4245-8e8a-93883e49cdd9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "authentication",
+      "item": [
+        {
+          "name": "Login – valid credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\":\"{password}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check authenticated session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"wrong123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"wronguser@gmail.com\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fields Empty",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid JSON Format",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\":\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Using GET Method",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported PUT Method",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported DELETE Method",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported PATCH Method",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "JSON Content-Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "\tapplication/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"wrong123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported Content-Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "\tapplication/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"wrong123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Email Format",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "\tapplication/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"wrong123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extra JSON Field",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"wrong123\",\r\n  \"role\": \"ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extra Spaces in Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"appadmin@givetrack.com\",\r\n  \"password\": \"wrong123\",\r\n  \"role\": \"ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Donor Management",
+      "item": [
+        {
+          "name": "Get All Donors",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify test donor in all donors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify test donor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?q=Postman Test Donor",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Postman Test Donor"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add test donor",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorName\": \"Postman Test Donor\",\r\n  \"phone\": \"9000000000\",\r\n  \"email\": \"postman.test@example.com\",\r\n  \"address\": \"Test Address\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search donors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?q=Rahul",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Rahul"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get donor by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete test donor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "21"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify deleted test donor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "21"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify updated test donor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update test donor",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 21,\r\n  \"donorName\": \"Postman Test Donor Updated\",\r\n  \"phone\": \"9000000000\",\r\n  \"email\": \"postman.test@example.com\",\r\n  \"address\": \"Test Address Updated\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get test donor by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/donors?id=21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "donors"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "21"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Beneficiary Management",
+      "item": [
+        {
+          "name": "Get All Beneficiaries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Beneficiary",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Amogh Test\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food and education support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Beneficiary by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries?id=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Beneficiary.",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries?q=Swathi",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Swathi"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Beneficiary",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryId\": 1,\r\n  \"beneficiaryName\": \"Amogh Updated\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food, education and medical support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Beneficiary",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries?id=14",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "14"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Beneficiary with Invalid ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries?id=999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "999999"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Blank Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Null Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": null,\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Phone",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Beneficiary\",\r\n  \"phone\": \"123\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing phone",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Missing Phone\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Phone",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Empty Phone\",\r\n  \"phone\": \"\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Address",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Empty Address\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid JSON",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Invalid JSON\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Special Characters",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test @#$ Beneficiary\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi #1, Karnataka\",\r\n  \"requirementDetails\": \"Food & education support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unicode Characters",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"ಸ್ವಾತಿ\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"ಹುಬ್ಬಳ್ಳಿ\",\r\n  \"requirementDetails\": \"ಆಹಾರ ಸಹಾಯ\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "No Match",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries?q=UnknownXYZ123",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "UnknownXYZ123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries?id=-1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries?id=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Long Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"AmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmoghAmogh\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Spaces Only Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"     \",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/DonationTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "DonationTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Requirement Details.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=0796A67340D0A37309B71101F0918A80"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Requirement Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Empty Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Null Requirement Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Null Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": null\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Valid Requirement Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Valid Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food and clothing support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Special Characters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Special Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"@#$% Food & Clothing!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Kannada Unicode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Kannada Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"ಆಹಾರ ಮತ್ತು ಬಟ್ಟೆ ಸಹಾಯ ಬೇಕು\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Very Long Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Long Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food clothing education medical support  very long requirement in beneficiaries seals book \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Spaces in Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Space Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"     \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Numeric Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Numeric Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"1234567890\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decimal Numeric Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Decimal Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"25.50\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HTML Tags in Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test HTML Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"<h1>Food Support</h1>\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Email Address in Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Email Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Contact: test@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "URL in Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test URL Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"More details: https://example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Newline in Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Newline Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food support\\nClothing support\\nMedical support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tab Spaces in Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Tab Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food\\tClothing\\tMedical\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Very Short Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Short Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"A\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Maximum-Length Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"beneficiaryName\": \"Test Maximum Requirement\",\r\n  \"phone\": \"9876543210\",\r\n  \"address\": \"Hubballi\",\r\n  \"requirementDetails\": \"Food and clothing support for families in need. \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/beneficiaries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "beneficiaries"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Donation Management",
+      "item": [
+        {
+          "name": "Get All Donations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Donation by Valid ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Donation by Invalid ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations/999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations/-1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations",
+                "-1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations/0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations",
+                "0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Valid Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 1000,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 0,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": -500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Donor ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 9999999,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Donor ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Donor ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": \"\",\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Null Donor ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": \"Null\",\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Payment Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"invalid\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Payment Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Payment Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Null Payment Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"Null\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Future Donation Date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2027-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Date Format",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\":\"24-12-2026\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Donation Date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Null Donation Date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": null,\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Donor ID (Negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": -1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decimal Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500.75,\r\n  \"donationDate\": null,\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Very Large Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 999999999,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Special Characters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"@#$%\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Only Spaces in Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"   \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Kannada Payment Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"ಯುಪಿಐ\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Numeric Payment Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Very Short Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"U\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Very Long Payment Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HTML Tags in Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"<h1>UPI</h1>\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Email Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"test@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Payment Mode with URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"https://example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Payment Mode with Newline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\\nCash\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Payment Mode with Tabs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\\tCash\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Payment Mode with Very Short Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"C\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Leading and Trailing Spaces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"   UPI   \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero Donor ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 0,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"   UPI   \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decimal Donor ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 1.5,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"   UPI   \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Very Large Donor ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donorId\": 999999999,\r\n  \"amount\": 500,\r\n  \"donationDate\": \"2026-12-24\",\r\n  \"paymentMode\": \"UPI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/donations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "donations"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Allocation Management",
+      "item": [
+        {
+          "name": "Get All Allocations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Valid ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations/999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations/-1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations",
+                "-1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations/0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations",
+                "0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Valid Allocation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 500,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Educational support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 0,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Educational support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": -100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Educational support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Educational support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Donation ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 999999,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Invalid donation ID test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Beneficiary ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 999999,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Invalid beneficiary ID test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Donation ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \r\n  \"beneficiaryId\": 999999,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Invalid beneficiary ID test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Beneficiary ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Missing beneficiary ID test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Allocation Date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"purpose\": \"Missing allocation date test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Null Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Null\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Future Date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2027-12-25\",\r\n  \"purpose\": \"Null\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Date Format",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"25-12-2026\",\r\n  \"purpose\": \"Invalid date format test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative Donation ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": -52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"25-12-2026\",\r\n  \"purpose\": \"Invalid date format test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative Beneficiary ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": -1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"25-12-2026\",\r\n  \"purpose\": \"Invalid date format test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Allocation Exceeding Available",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 1000,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Exceed available balance test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fully Allocated Donation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 27,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Fully allocated donation test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decimal Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 27,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100.74,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Fully allocated donation test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Very Large Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 27,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 999999999,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Fully allocated donation test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Purpose Spaces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"     \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Special Characters in Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"@#$%&*! \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Kannada Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"ಶಿಕ್ಷಣ ಸಹಾಯ\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Numeric Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Long Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"This is a very long purpose description used to test the maximum allowed length of the allocation purpose field in the DonationTrack application.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HTML Tags in Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"<h1>Education</h1>\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Email in Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"contact test@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "URL in Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"https://example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Newline in Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Education\\nSupport\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tab in Purpose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Education\\tSupport\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "h Valid Purpose and Minimum Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 52,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 1,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Education support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero Donation ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 0,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 1,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Education support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zero Beneficiary ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 51,\r\n  \"beneficiaryId\": 0,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Education support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decimal Donation ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 51.5,\r\n  \"beneficiaryId\": 1,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Education support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decimal Beneficiary ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"donationId\": 51,\r\n  \"beneficiaryId\": 1.5,\r\n  \"amount\": 100,\r\n  \"allocationDate\": \"2026-12-25\",\r\n  \"purpose\": \"Education support\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/allocations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "allocations"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {
+          "name": "Get All Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Audit Logs with Limit 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs?limit=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Limit 200",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs?limit=200",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "200"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Limit Above Maximum",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs?limit=250",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "250"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Limit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs?limit=abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Audit Logs by Table",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs?table=donation",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "table",
+                  "value": "donation"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unknown Table",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs?table=unknown_table_xyz",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "table",
+                  "value": "unknown_table_xyz"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Without Login",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Non-Admin Role",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=7ED2610A717A8EF62E0A293B8EAB680B; Path=/GiveTrack; HttpOnly"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Audit Logs Invalid Session",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=INVALID12345"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/audit-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "audit-logs"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Reports",
+      "item": [
+        {
+          "name": "Get Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/dashboard/stats",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "dashboard",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/dashboard",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dashboard Statistics Again",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/dashboard/stats",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "dashboard",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Session",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/dashboard/stats",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "dashboard",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Session Cookie",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/dashboard/stats",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "dashboard",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Reports Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/invalid",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "invalid"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Without Login",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": ""
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reports Access with Invalid Session",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Session Cookie",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID="
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid HTTP Method",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=9D56A5BC3A5457093F2FC7B0A423545B; Path=/GiveTrack; HttpOnly"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported PUT Method",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary?=",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported PATCH Method",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Method",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "JSON Accept Header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "XML Accept Header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              },
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Accept Header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID=DA8620E9485BBC571DD0478315AB5CCD"
+              },
+              {
+                "key": "Accept",
+                "value": "invalid/type"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/GiveTrack/api/reports/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "GiveTrack",
+                "api",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
